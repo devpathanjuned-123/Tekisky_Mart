@@ -1,0 +1,197 @@
+/* ===== Main Container ===== */
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== Heading ===== */
+.heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.heading h3 {
+  color: #4CAF50;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.heading h1 {
+  font-size: 50px;
+  margin: 15px 0;
+}
+
+.help {
+  color: #4CAF50;
+}
+
+.heading p {
+  color: #555;
+  margin: 4px 0;
+}
+
+/* ===== Layout Section ===== */
+.main-container {
+  display: flex;
+  flex-direction:column;
+}
+
+.information {
+  flex: 1;
+}
+
+.form-container {
+  flex: 1;
+}
+
+/* Desktop Layout */
+@media (min-width: 992px) {
+  .main-container {
+    flex-direction: column;
+  }
+
+  .information,
+  .form-container {
+    width: 50%;
+  }
+
+  .information {
+    float: left;
+  }
+
+  .form-container {
+    float: right;
+  }
+}
+
+/* ===== Information Section ===== */
+.h1, .h2, .h3 {
+  font-size: 20px;
+  margin: 20px 0 10px;
+}
+
+.phone-section,
+.email-section,
+.address-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.phone_img,
+.email-img,
+.location-img {
+  width: 50px;
+  height: 50px;
+}
+
+.phone-details p,
+.email-details p,
+.addreaa-details p {
+  margin: 4px 0;
+  color: #555;
+}
+
+/* ===== Form Section Styling ===== */
+.form-container {
+  background: #f4f8f6;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(221, 236, 161, 0.08);
+  
+}
+
+.form-container h1 {
+  font-size: 24px;
+  margin-bottom: 25px;
+}
+
+/* Form Layout */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.input-group label {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.input-group input,
+.input-group textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: #4CAF50;
+}
+
+/* Button */
+.send-btn {
+  background: #4CAF50;
+  color: white;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.send-btn:hover {
+  background: #43a047;
+}
+
+/* ========================= */
+/* ===== Responsive ===== */
+/* ========================= */
+
+@media (max-width: 991px) {
+
+  .information,
+  .form-container {
+    width: 100%;
+    float: none;
+  }
+
+  .form-container {
+    margin-top: 40px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  .phone-section,
+  .email-section,
+  .address-section {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .heading h1 {
+    font-size: 26px;
+  }
+}
