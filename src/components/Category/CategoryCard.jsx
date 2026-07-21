@@ -8,9 +8,9 @@ const CategoryCard = ({ name, image, slug }) => {
         {/* Circle Image */}
         <div
           className="
-            w-16 h-16
-            sm:w-20 sm:h-20
-            md:w-24 md:h-24
+            w-30 h-30
+            sm:w-30 sm:h-30
+            md:w-32 md:h-32
             rounded-full
             overflow-hidden
             bg-gray-100
@@ -28,8 +28,8 @@ const CategoryCard = ({ name, image, slug }) => {
               w-full h-full
               object-cover
               transition-transform
-              duration-300
-              group-hover:scale-110
+              duration-400
+              group-hover:scale-105
             "
           />
         </div>
@@ -41,10 +41,11 @@ const CategoryCard = ({ name, image, slug }) => {
             text-xs
             sm:text-sm
             md:text-base
-            font-medium
-            text-gray-700
+            font-bold
+            text-9xl
+            text-gray-800
             text-center
-            group-hover:text-blue-600
+            group-hover:text-blue-800
             whitespace-nowrap
           "
         >

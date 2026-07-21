@@ -16,8 +16,7 @@ const ProductCard = ({ product }) => {
       ? Math.round(product.price - (product.price * product.discount) / 100)
       : product.price;
 
-  const handleBuyNow = (e) => {
-    
+   const handleBuyNow = (e) => {
     e.preventDefault();
     console.log("Buy now:", product);
   };
@@ -51,6 +50,7 @@ const ProductCard = ({ product }) => {
         {/* Wishlist Button */}
         <button
           onClick={() => toggleWishlist(product)}
+
           className="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md hover:scale-110 transition"
         >
           <Heart
@@ -61,10 +61,11 @@ const ProductCard = ({ product }) => {
 
         {/* Product Image */}
         <img
+          // className={`${isLiked ? "fill-red-950 text-red-900 " : "text-amber-300"}`}
           src={product.image || "https://via.placeholder.com/400"}
           alt={product.name}
-          onClick={() => alert("Clicked!")}
-          className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+
+          className="w-full h-full object-cover  transition duration-500 "
         />
       </div>
 

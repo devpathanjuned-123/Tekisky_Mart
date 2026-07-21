@@ -12,19 +12,17 @@ const All_product = ({ products = [], addToCart }) => {
     }
     const { wishlist, toggleWishlist } = useWishlist();
 
-    const isLiked = wishlist.some((item) => item.id === products.id);
     // const BuyNow = (id) => {
     //     const product = products.find(p => p.id === id)
     //     if (!product) return;
     //     console.log(BuyNow)
     //     alert(`You bought ${product.name} for ${product.price}`)
-
     // }
 
-    const handleBuyNow = () => {
+    const handleBuyNow = (e, item) => {
 
-        // e.preventDefault();
-        console.log("Buy now:", products);
+        e.preventDefault();
+        console.log("Buy now:", item);
     };
 
 
@@ -37,6 +35,7 @@ const All_product = ({ products = [], addToCart }) => {
                 {products.map((item) => {
 
                     const finalPrice = calculateDiscountPrice(item.price, item.discount)
+                    const isLiked = wishlist.some((wishlist) => wishlist.id === item.id);
 
                     return (
                         <div key={item.id} className="deal-card">
@@ -65,12 +64,14 @@ const All_product = ({ products = [], addToCart }) => {
                                     </p>
                                 )}
                                 <button
-                                    onClick={() => toggleWishlist(products)}
+                                    onClick={() => toggleWishlist(item)}
+
                                     className="absolute top-3 right-3 z-10 bg-white p-2 rounded-full shadow-md hover:scale-110 transition-transform duration-200"
+
                                 >
                                     <Heart
-                                        className={`w-5 h-5 ${isLiked ? "fill-red-500 text-red-500" : "text-gray-600"
-                                            }`}
+
+                                        className={`w-5 h-5 ${isLiked ? "fill-red-600 text-red-500" : "text-gray-600"}`}
                                     />
                                 </button>
                                 <div className="deal-rating">
@@ -102,8 +103,9 @@ const All_product = ({ products = [], addToCart }) => {
                                         /> */}
                                         Add to Cart
                                     </button>
+                                    {/* onClick={() => handleBuyNow(products.id)} */}
+                                    <button className="buy-btn" onClick={(e) => handleBuyNow(e, item)}>
 
-                                    <button className="buy-btn" onClick={() => handleBuyNow(products.id)}>
                                         Buy Now
                                     </button>
                                 </div>

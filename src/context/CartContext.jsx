@@ -41,7 +41,7 @@ export const CartProvider = ({ children }) => {
       }
 
       // Add new item
-     // console.log("🆕 Adding new item:", productId);
+      // console.log("🆕 Adding new item:", productId);
       return [...prev, { ...product, qty: 1 }];
     });
   };
@@ -85,9 +85,9 @@ export const CartProvider = ({ children }) => {
   useEffect(() => {
     try {
       localStorage.setItem("cart", JSON.stringify(cartItems));
-     // console.log(" Cart saved:", cartItems.length, "unique items");
+      // console.log(" Cart saved:", cartItems.length, "unique items");
     } catch (err) {
-    //  console.error("Failed to save cart", err);
+      //  console.error("Failed to save cart", err);
     }
   }, [cartItems]);
 

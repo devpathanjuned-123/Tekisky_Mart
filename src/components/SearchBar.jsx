@@ -1,25 +1,38 @@
 
-
-
 import React, { useState } from 'react';
 import { Mic, ShoppingCart } from 'lucide-react';
 import TekiskyMart from '../assets/TekiskyMart_logo.png'
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { Link } from 'react-router-dom';
-
+import { useSearch } from '../context/SearchContext.jsx';
+import products from '../Data_/product.js';
 const SearchBar = () => {
-
-    const [searchQuery, setSearchQuery] = useState('');
+    const { searchQuery, setSearchQuery } = useSearch();
+    const filteredProducts = products.filter((item) => {
+        return item.name.toLowerCase().includes(searchQuery.toLowerCase())
+    })
     const cartItemCount = 1; // Cart mein items ki count
     const navigate = useNavigate();
 
     const handleSearch = () => {
         if (!searchQuery.trim()) return;
-        navigate(`/search?query=${searchQuery}`);
+        navigate(`/search?query=${encodeURIComponent(searchQuery)}`);
     };
 
     const handleVoiceSearch = () => {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        recognition.lang = "en-IN";
+        recognition.start();
+        recognition.onresult = (event) => {
+            const text = event.results[0][0].transcript;
+
+            console.log(text);
+            setSearchQuery(text);   // search state dekegi text me 
+            console.log("Filtered products", filteredProducts)
+            navigate(`/search?query=${encodeURIComponent(text)}`)
+        };
         console.log('Voice search activated');
     };
 
